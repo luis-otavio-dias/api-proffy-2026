@@ -6,6 +6,9 @@ import fastifyCookie from '@fastify/cookie'
 import { env } from "./utils/env.ts"
 import scalarAPIReference from "@scalar/fastify-api-reference"
 import { createUserRouter } from "./routes/create-users.ts"
+import { createSessionRouter } from "./routes/create-session.ts"
+import { createClassesRouter } from "./routes/create-classes.ts"
+import { listClassesRouter } from "./routes/list-classes.ts"
 
 const server = fastify({
     logger: {
@@ -48,6 +51,9 @@ server.setValidatorCompiler(validatorCompiler)
 server.setSerializerCompiler(serializerCompiler)
 
 server.register(createUserRouter)
+server.register(createSessionRouter)
+server.register(createClassesRouter)
+server.register(listClassesRouter)
 
 server.listen({ port: 3333 }).then(() => {
     console.log("HTTP server is running")
