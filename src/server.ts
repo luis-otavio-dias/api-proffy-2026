@@ -5,7 +5,7 @@ import cors from "@fastify/cors"
 import fastifyCookie from '@fastify/cookie'
 import { env } from "./utils/env.ts"
 import scalarAPIReference from "@scalar/fastify-api-reference"
-import { createUserRouter } from "./routers/create-users.ts"
+import { createUserRouter } from "./routes/create-users.ts"
 
 const server = fastify({
     logger: {
