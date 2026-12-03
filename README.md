@@ -95,6 +95,14 @@ http://localhost:3333/docs
 | `POST` | `/classes` | **Protegida** (`preHandler: checkRequestJWT`) | Cria uma aula e seus horários em uma transação. |
 | `GET` | `/classes` | Pública | Lista aulas filtrando por `week_day`, `subject` e `time` (todos obrigatórios). |
 
+Prints da documentação interativa (`/docs`), capturados no navegador integrado do Orca:
+
+![POST /sessions no /docs](docs/screenshots/docs-post-sessions.png)
+
+![POST /classes no /docs](docs/screenshots/docs-post-classes.png)
+
+![GET /classes no /docs](docs/screenshots/docs-get-classes.png)
+
 ### Criar usuário
 
 `POST /users`
@@ -529,6 +537,14 @@ Filtros incompletos: `400 Bad Request`.
 ```json
 []
 ```
+
+### Prints dos testes no navegador integrado (Orca)
+
+Os cenários acima também foram executados a partir da página `http://localhost:3333/docs` no navegador integrado do Orca (requisições `fetch` na mesma origem), com os mesmos resultados: login `200`, criação com token `201`, sem token `401` de corpo vazio, token malformado/expirado `401` de corpo vazio.
+
+O print abaixo mostra o envio de `POST /classes` pela própria interface do Scalar ("Test Request"), **sem header `Authorization`**: o navegador enviou automaticamente o cookie httpOnly definido no login web, e a API respondeu **201 Created** — comprovando o fluxo de autenticação por cookie de ponta a ponta.
+
+![Test Request no /docs respondendo 201 via cookie httpOnly](docs/screenshots/test-request-201-cookie.png)
 
 ## Scripts úteis
 
